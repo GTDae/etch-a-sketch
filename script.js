@@ -21,3 +21,10 @@ function createGrid(size) {
 }
 
 createGrid(DEFAULT_GRID_SIZE);
+
+// One listener on the grid instead of one per square.
+// mouseover bubbles up from the square the mouse entered, and event.target says which one it was.
+grid.addEventListener("mouseover", (event) => {
+  if (!event.target.classList.contains("square")) return;
+  event.target.classList.add("inked");
+});
