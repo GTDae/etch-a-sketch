@@ -4,6 +4,8 @@ The Odin Project, Foundations, [Etch-a-Sketch](https://www.theodinproject.com/le
 
 A sketch pad in the browser. Move the mouse over the grid to draw.
 
+Live: [gtdae.github.io/etch-a-sketch](https://gtdae.github.io/etch-a-sketch/)
+
 ## Controls
 
 - **New grid** asks how many squares per side, from 1 to 100. The pad stays the same size and the squares shrink or grow to fit.
