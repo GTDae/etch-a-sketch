@@ -7,6 +7,7 @@ const modeButtons = document.querySelectorAll("[data-mode]");
 
 const INK_COLOR = "#1d232d";
 const MAX_COLOR_VALUE = 255;
+const SHADE_STEPS = 10;
 let currentMode = "ink";
 
 // The grid is a column of rows, and each row is a line of squares.
@@ -48,6 +49,22 @@ function getRandomColor() {
 }
 
 function paintSquare(square) {
+  if (currentMode === "shade") {
+    // Each pass adds one step out of ten, so the tenth pass lands on solid black.
+    // The step count is stored on the square itself as a data attribute.
+    // Counting whole steps avoids the rounding drift from adding 0.1 ten times.
+    const currentStep = Number(square.dataset.shadeStep || 0);
+    if (currentStep >= SHADE_STEPS) return;
+
+    const nextStep = currentStep + 1;
+    square.dataset.shadeStep = nextStep;
+    square.style.backgroundColor = `rgba(0, 0, 0, ${nextStep / SHADE_STEPS})`;
+    return;
+  }
+
+  // Ink and rainbow fill a square completely, so shade mode has nothing left to add to it.
+  square.dataset.shadeStep = SHADE_STEPS;
+
   if (currentMode === "rainbow") {
     // A fresh random colour on every pass, so going over a square again changes it.
     square.style.backgroundColor = getRandomColor();
