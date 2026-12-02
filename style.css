@@ -25,3 +25,22 @@ h1 {
   height: min(90vmin, 640px);
   background-color: #ffffff;
 }
+
+#grid {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid #d5dae1;
+  border-left: 1px solid #d5dae1;
+}
+
+.row {
+  flex: 1;
+  display: flex;
+}
+
+/* Lines on two sides only. A full border would double up between neighbours. */
+.square {
+  flex: 1;
+  border-right: 1px solid #d5dae1;
+  border-bottom: 1px solid #d5dae1;
+}
