@@ -3,6 +3,11 @@ const MAX_GRID_SIZE = 100;
 
 const grid = document.querySelector("#grid");
 const newGridButton = document.querySelector("#new-grid");
+const modeButtons = document.querySelectorAll("[data-mode]");
+
+const INK_COLOR = "#1d232d";
+const MAX_COLOR_VALUE = 255;
+let currentMode = "ink";
 
 // The grid is a column of rows, and each row is a line of squares.
 // Every row and every square takes an equal share of the space with flex: 1,
@@ -31,7 +36,33 @@ createGrid(DEFAULT_GRID_SIZE);
 // mouseover bubbles up from the square the mouse entered, and event.target says which one it was.
 grid.addEventListener("mouseover", (event) => {
   if (!event.target.classList.contains("square")) return;
-  event.target.classList.add("inked");
+  paintSquare(event.target);
+});
+
+// Each colour channel is a whole number from 0 to 255.
+function getRandomColor() {
+  const red = Math.floor(Math.random() * (MAX_COLOR_VALUE + 1));
+  const green = Math.floor(Math.random() * (MAX_COLOR_VALUE + 1));
+  const blue = Math.floor(Math.random() * (MAX_COLOR_VALUE + 1));
+  return `rgb(${red}, ${green}, ${blue})`;
+}
+
+function paintSquare(square) {
+  if (currentMode === "rainbow") {
+    // A fresh random colour on every pass, so going over a square again changes it.
+    square.style.backgroundColor = getRandomColor();
+    return;
+  }
+
+  square.style.backgroundColor = INK_COLOR;
+}
+
+modeButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    currentMode = button.dataset.mode;
+    modeButtons.forEach((modeButton) => modeButton.classList.remove("active"));
+    button.classList.add("active");
+  });
 });
 
 // prompt() gives back a string, or null when the user cancels.
