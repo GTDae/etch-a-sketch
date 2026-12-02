@@ -3,12 +3,14 @@ const MAX_GRID_SIZE = 100;
 
 const grid = document.querySelector("#grid");
 const newGridButton = document.querySelector("#new-grid");
+const clearButton = document.querySelector("#clear");
 const modeButtons = document.querySelectorAll("[data-mode]");
 
 const INK_COLOR = "#1d232d";
 const MAX_COLOR_VALUE = 255;
 const SHADE_STEPS = 10;
 let currentMode = "ink";
+let currentGridSize = DEFAULT_GRID_SIZE;
 
 // The grid is a column of rows, and each row is a line of squares.
 // Every row and every square takes an equal share of the space with flex: 1,
@@ -99,5 +101,11 @@ function askForGridSize() {
 newGridButton.addEventListener("click", () => {
   const size = askForGridSize();
   if (size === null) return;
-  createGrid(size);
+  currentGridSize = size;
+  createGrid(currentGridSize);
+});
+
+// Clearing is the same job as building a fresh grid at the size already in use.
+clearButton.addEventListener("click", () => {
+  createGrid(currentGridSize);
 });
