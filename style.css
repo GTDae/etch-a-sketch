@@ -48,3 +48,26 @@ h1 {
 .inked {
   background-color: #1d232d;
 }
+
+#controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+button {
+  padding: 10px 20px;
+  border: 2px solid #4fd1a5;
+  border-radius: 8px;
+  background-color: transparent;
+  color: #e8ecf1;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #4fd1a5;
+  color: #14181f;
+}
